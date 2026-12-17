@@ -1,0 +1,547 @@
+\documentclass[10pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{makecell,booktabs,array,threeparttable,xcolor,lmodern,longtable,pdflscape}
+\usepackage[T1]{fontenc}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\newcommand{\what}[1]{\par\smallskip\noindent\textbf{What it would show.} #1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{document}
+\begin{center}
+{\Large\bfseries Table shells for paper 3}\\[4pt]
+{\large Who is hurt by inflation news? A causal forest study of stock reactions to CPI surprises}\\[6pt]
+\textit{Structure only: rows and columns, no numbers. Layout follows each table of the template paper (Tables 1--10 and A1--A6), with three additions marked ``new''.}
+\end{center}
+
+\subsection*{Design these shells assume}
+\begin{tabular}{@{}>{\bfseries}p{3.0cm}p{12.8cm}@{}}
+Unit & Stock $\times$ announcement date (CRSP common stocks in the CPZ universe). \\
+Treatment & Hot CPI surprise: Bloomberg actual minus median consensus, standardized; ``hot'' above a cutoff. \\
+Control & CPI release days with a near-zero surprise. \\
+Second treatment & Hawkish FOMC surprise vs.\ near-zero FOMC days (same tables, second column or panel). \\
+Secondary comparisons & Cool surprises vs.\ near-zero (asymmetry); non-announcement days given pseudo-labels (placebo). \\
+Outcome & Abnormal return, day 0 or days 0 to $+1$. \\
+Moderators & 46 CPZ firm characteristics + macro state (inflation regime, Fed cycle, VIX, recession, spreads). \\
+Inference & Standard errors clustered by announcement date (the template clusters by class). \\
+Validation & Whole calendar years held out ($K$ folds of years, several random year partitions); TOC/AUTOC. \\
+Ranking target & Predicted \emph{loss}: firms ranked from most to least hurt by a hot surprise. \\
+Benchmarks & Random ranking, market beta, duration/BM sort, fully interacted linear model, lasso. \\
+\end{tabular}
+
+\subsection*{Map from template to shells}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Template table & Our table & Topic \\ \midrule
+1 & 1 & Sample construction \\
+2 & 2 & Summary statistics and balance (hot vs.\ near-zero days) \\
+3 & 3 & Average effect, plus cool, placebo and FOMC panels \\
+4, 5 & 4, 5 & Linear interactions and joint tests \\
+6 & 6 & Held-out AUTOC by year partition \\
+7 & 7 & GATES by predicted-loss quintile, plus long-short hedge portfolio \\
+8 & 8 & Characteristics of most and least exposed stocks (CLAN) \\
+-- & 8A (new) & Effects by Fama--French 12 industry \\
+-- & 8B (new) & Most and least exposed companies \\
+9 & 9 & Best linear projection \\
+10 & 10 & Ranking rules compared \\
+A1--A6 & A1--A6 & Definitions, benchmarks, calibration, permutation, clustering, regimes \\
+\bottomrule
+\end{tabular}
+
+\clearpage
+%================ TABLE 1
+\begin{table}[h]\centering\small
+\caption{Construction of the analysis sample}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Stage & Stock-days & Stocks & CPI dates & Hot & Near-zero & Cool\\\midrule
+All CPI release days with Bloomberg consensus &&&&&&\\
+CRSP common stocks (share codes 10, 11) &&&&&&\\
+With all 46 CPZ characteristics observed &&&&&&\\
+With macro state observed &&&&&&\\
+Hot or near-zero days (main analysis sample) &&&&&&\\
+FOMC sample (hawkish or near-zero FOMC days) &&&&&&\\
+Placebo sample (non-announcement days) &&&&&&\\
+\bottomrule\end{tabular}
+\what{How many stocks and announcement dates survive each filter, and how dates split into hot, near-zero and cool. The number of dates is the number of clusters, so this row matters for inference.}
+\end{table}
+
+%================ TABLE 2
+\begin{table}[p]\centering\scriptsize
+\caption{Summary statistics and balance: hot vs.\ near-zero CPI days}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccccccc@{}}\toprule
+Variable & N & Miss.\ (\%) & Mean & SD & Min & Median & Max & Near-zero & Hot & Diff. & $p$\\\midrule
+\multicolumn{12}{@{}l}{\textit{Outcome}}\\
+Abnormal return, day 0 (\%) &&&&&&&&&&&\\
+Abnormal return, days 0 to +1 (\%) &&&&&&&&&&&\\
+\multicolumn{12}{@{}l}{\textit{Treatment}}\\
+Standardized CPI surprise &&&&&&&&&&&\\
+\multicolumn{12}{@{}l}{\textit{Macro state (date level)}}\\
+Inflation (YoY CPI, \%) &&&&&&&&&&&\\
+High-inflation regime (binary) &&&&&&&&&&&\\
+Fed tightening cycle (binary) &&&&&&&&&&&\\
+Federal funds rate (\%) &&&&&&&&&&&\\
+VIX (prior close) &&&&&&&&&&&\\
+NBER recession (binary) &&&&&&&&&&&\\
+Term spread &&&&&&&&&&&\\
+Default spread &&&&&&&&&&&\\
+Market dividend yield &&&&&&&&&&&\\
+\multicolumn{12}{@{}l}{\textit{Firm characteristics: past returns}}\\
+Short-term momentum (r2\_1) &&&&&&&&&&&\\
+Momentum (months 12 to 2) (r12\_2) &&&&&&&&&&&\\
+Intermediate momentum (months 12 to 7) (r12\_7) &&&&&&&&&&&\\
+Long-term reversal (months 36 to 13) (r36\_13) &&&&&&&&&&&\\
+Short-term reversal (ST\_REV) &&&&&&&&&&&\\
+Long-term reversal (LT\_Rev) &&&&&&&&&&&\\
+\multicolumn{12}{@{}l}{\textit{Firm characteristics: investment}}\\
+Asset growth (Investment) &&&&&&&&&&&\\
+Net operating assets (NOA) &&&&&&&&&&&\\
+Change in PP\&E and inventory to assets (DPI2A) &&&&&&&&&&&\\
+Net share issuance (NI) &&&&&&&&&&&\\
+\multicolumn{12}{@{}l}{\textit{Firm characteristics: profitability}}\\
+Gross profitability (PROF) &&&&&&&&&&&\\
+Asset turnover (ATO) &&&&&&&&&&&\\
+Capital turnover (CTO) &&&&&&&&&&&\\
+Fixed costs to sales (FC2Y) &&&&&&&&&&&\\
+Operating profitability (OP) &&&&&&&&&&&\\
+Profit margin (PM) &&&&&&&&&&&\\
+Return on net operating assets (RNA) &&&&&&&&&&&\\
+Return on assets (ROA) &&&&&&&&&&&\\
+Return on equity (ROE) &&&&&&&&&&&\\
+SG\&A to sales (SGA2S) &&&&&&&&&&&\\
+Depreciation and amortization to assets (D2A) &&&&&&&&&&&\\
+\multicolumn{12}{@{}l}{\textit{Firm characteristics: intangibles}}\\
+Accruals (AC) &&&&&&&&&&&\\
+Operating accruals (OA) &&&&&&&&&&&\\
+Operating leverage (OL) &&&&&&&&&&&\\
+Price-to-cost margin (PCM) &&&&&&&&&&&\\
+\multicolumn{12}{@{}l}{\textit{Firm characteristics: value}}\\
+Assets to market equity (A2ME) &&&&&&&&&&&\\
+Book to market (BEME) &&&&&&&&&&&\\
+Cash to assets (C) &&&&&&&&&&&\\
+Free cash flow to book value (CF) &&&&&&&&&&&\\
+Cash flow to price (CF2P) &&&&&&&&&&&\\
+Dividend yield (D2P) &&&&&&&&&&&\\
+Earnings to price (E2P) &&&&&&&&&&&\\
+Tobin's Q (Q) &&&&&&&&&&&\\
+Sales to price (S2P) &&&&&&&&&&&\\
+Leverage (Lev) &&&&&&&&&&&\\
+\multicolumn{12}{@{}l}{\textit{Firm characteristics: trading frictions}}\\
+Total assets (AT) &&&&&&&&&&&\\
+CAPM beta (Beta) &&&&&&&&&&&\\
+Idiosyncratic volatility (IdioVol) &&&&&&&&&&&\\
+Size (lagged market equity) (LME) &&&&&&&&&&&\\
+Lagged turnover (LTurnover) &&&&&&&&&&&\\
+Market beta (MktBeta) &&&&&&&&&&&\\
+Price relative to 52-week high (Rel2High) &&&&&&&&&&&\\
+Residual variance (Resid\_Var) &&&&&&&&&&&\\
+Bid-ask spread (Spread) &&&&&&&&&&&\\
+Standardized unexplained volume (SUV) &&&&&&&&&&&\\
+Return variance (Variance) &&&&&&&&&&&\\
+\bottomrule\end{tabular}
+\what{Whether hot and near-zero days differ before the news arrives. Firm characteristics are measured before the release and should balance. The macro rows are the real test: if hot surprises cluster in high-inflation or tightening periods, the propensity score must condition on the macro state. Joint test row: $\chi^2(55)$ of all moderators predicting the hot label.}
+\end{table}
+
+%================ TABLE 3
+\begin{table}[p]\centering\small
+\caption{Average effect of an inflation surprise on abnormal returns}
+\begin{tabular}{@{}lcccc@{}}\toprule
+& (1) & (2) & (3) & (4)\\\midrule
+\multicolumn{5}{@{}l}{\textit{Panel A. Hot CPI surprise vs.\ near-zero (main)}}\\
+Hot &&&&\\
+& (\,) & (\,) & (\,) & (\,)\\
+\multicolumn{5}{@{}l}{\textit{Panel B. Cool CPI surprise vs.\ near-zero (asymmetry)}}\\
+Cool &&&&\\
+& (\,) & (\,) & (\,) & (\,)\\
+Hot $-$ $|$Cool$|$ (test of asymmetry) &&&&\\
+\multicolumn{5}{@{}l}{\textit{Panel C. Placebo: pseudo-hot non-announcement days}}\\
+Pseudo-hot &&&&\\
+& (\,) & (\,) & (\,) & (\,)\\
+\multicolumn{5}{@{}l}{\textit{Panel D. Hawkish FOMC surprise vs.\ near-zero}}\\
+Hawkish &&&&\\
+& (\,) & (\,) & (\,) & (\,)\\\midrule
+Year fixed effects & No & Yes & Yes & Yes\\
+46 characteristics + macro state & No & No & Yes & Yes\\
+Treatment $\times$ covariates & No & No & No & Yes\\
+Stock-days &&&&\\
+Announcement dates (clusters) &&&&\\
+$R^2$ &&&&\\
+Causal forest DR average effect &&&&\\
+\bottomrule\end{tabular}
+\what{The average reaction to a hot surprise (expected negative and modest), whether cool surprises move prices by less (asymmetry), that pseudo-events give nothing (placebo), and the comparable FOMC effect. Year fixed effects play the role of the template's stratum fixed effects.}
+\end{table}
+
+%================ TABLE 4
+\begin{table}[p]\centering\scriptsize
+\caption{Treatment-by-moderator interactions: one at a time and jointly}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+& \multicolumn{3}{c}{One interaction per regression} & \multicolumn{4}{c}{All 55 interactions jointly}\\\cmidrule(lr){2-4}\cmidrule(l){5-8}
+Moderator (per SD) & Coef. & SE & $p$ (unadj.) & Coef. & SE & $p$ (unadj.) & $p$ (Holm)\\\midrule
+\multicolumn{8}{l}{\textit{Macro state (date level)}}\\
+Inflation (YoY CPI, \%) &&&&&&&\\
+High-inflation regime (binary) &&&&&&&\\
+Fed tightening cycle (binary) &&&&&&&\\
+Federal funds rate (\%) &&&&&&&\\
+VIX (prior close) &&&&&&&\\
+NBER recession (binary) &&&&&&&\\
+Term spread &&&&&&&\\
+Default spread &&&&&&&\\
+Market dividend yield &&&&&&&\\
+\multicolumn{8}{l}{\textit{Firm characteristics: past returns}}\\
+Short-term momentum (r2\_1) &&&&&&&\\
+Momentum (months 12 to 2) (r12\_2) &&&&&&&\\
+Intermediate momentum (months 12 to 7) (r12\_7) &&&&&&&\\
+Long-term reversal (months 36 to 13) (r36\_13) &&&&&&&\\
+Short-term reversal (ST\_REV) &&&&&&&\\
+Long-term reversal (LT\_Rev) &&&&&&&\\
+\multicolumn{8}{l}{\textit{Firm characteristics: investment}}\\
+Asset growth (Investment) &&&&&&&\\
+Net operating assets (NOA) &&&&&&&\\
+Change in PP\&E and inventory to assets (DPI2A) &&&&&&&\\
+Net share issuance (NI) &&&&&&&\\
+\multicolumn{8}{l}{\textit{Firm characteristics: profitability}}\\
+Gross profitability (PROF) &&&&&&&\\
+Asset turnover (ATO) &&&&&&&\\
+Capital turnover (CTO) &&&&&&&\\
+Fixed costs to sales (FC2Y) &&&&&&&\\
+Operating profitability (OP) &&&&&&&\\
+Profit margin (PM) &&&&&&&\\
+Return on net operating assets (RNA) &&&&&&&\\
+Return on assets (ROA) &&&&&&&\\
+Return on equity (ROE) &&&&&&&\\
+SG\&A to sales (SGA2S) &&&&&&&\\
+Depreciation and amortization to assets (D2A) &&&&&&&\\
+\multicolumn{8}{l}{\textit{Firm characteristics: intangibles}}\\
+Accruals (AC) &&&&&&&\\
+Operating accruals (OA) &&&&&&&\\
+Operating leverage (OL) &&&&&&&\\
+Price-to-cost margin (PCM) &&&&&&&\\
+\multicolumn{8}{l}{\textit{Firm characteristics: value}}\\
+Assets to market equity (A2ME) &&&&&&&\\
+Book to market (BEME) &&&&&&&\\
+Cash to assets (C) &&&&&&&\\
+Free cash flow to book value (CF) &&&&&&&\\
+Cash flow to price (CF2P) &&&&&&&\\
+Dividend yield (D2P) &&&&&&&\\
+Earnings to price (E2P) &&&&&&&\\
+Tobin's Q (Q) &&&&&&&\\
+Sales to price (S2P) &&&&&&&\\
+Leverage (Lev) &&&&&&&\\
+\multicolumn{8}{l}{\textit{Firm characteristics: trading frictions}}\\
+Total assets (AT) &&&&&&&\\
+CAPM beta (Beta) &&&&&&&\\
+Idiosyncratic volatility (IdioVol) &&&&&&&\\
+Size (lagged market equity) (LME) &&&&&&&\\
+Lagged turnover (LTurnover) &&&&&&&\\
+Market beta (MktBeta) &&&&&&&\\
+Price relative to 52-week high (Rel2High) &&&&&&&\\
+Residual variance (Resid\_Var) &&&&&&&\\
+Bid-ask spread (Spread) &&&&&&&\\
+Standardized unexplained volume (SUV) &&&&&&&\\
+Return variance (Variance) &&&&&&&\\
+\midrule
+\multicolumn{8}{l}{Joint test, 55 interactions: $\chi^2(55)=\;\;$, $p=\;\;$}\\
+\bottomrule\end{tabular}
+\what{Which characteristics change the reaction to a hot surprise, one at a time (the usual sorted-portfolio view) and all together. Expected signs: larger losses for small (LME), levered (Lev), long-duration (low BEME, low D2P, low E2P) and high-volatility stocks, and in the high-inflation regime. Holm $p$-values handle the 55 tests.}
+\end{table}
+
+%================ TABLE 5
+\begin{table}[h]\centering\small
+\caption{Joint linear interaction tests and randomization diagnostic}
+\begin{tabular}{@{}lc@{}}\toprule
+Statistic & Value\\\midrule
+Wald statistic, $\chi^2(55)$ & \\
+$p$-value, date-clustered $\chi^2(55)$ & \\
+$p$-value, $F(55,\,G-1)$, $G$ = announcement dates & \\
+$p$-value, date-level permutation of hot/near-zero labels within year ($B$ draws) & \\
+95th percentile of permutation distribution & \\
+\bottomrule\end{tabular}
+\what{Whether heterogeneity exists at all, before asking who drives it. The permutation reshuffles surprise labels across whole dates, the analog of re-randomizing classes.}
+\end{table}
+
+%================ TABLE 6
+\begin{table}[h]\centering\small
+\caption{Held-out AUTOC of the causal forest by year partition ($K$ folds of whole years)}
+\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+Partition & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\midrule
+Years held out in fold 1 &&&&&&&&&&\\
+AUTOC (predicted-loss ranking) &&&&&&&&&&\\
+SE &&&&&&&&&&\\\midrule
+\multicolumn{11}{@{}l}{Median; IQR; positive in \ \,/10; median partition-specific SE}\\
+\bottomrule\end{tabular}
+\what{Whether the forest's ranking of which stocks will be hurt holds up in years it never saw. Positive AUTOC means the top-ranked stocks really do lose more than average.}
+\end{table}
+
+%================ TABLE 7
+\begin{table}[h]\centering\small
+\caption{Held-out group average effects by predicted-loss quintile, and hedge portfolio}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+\multicolumn{8}{@{}l}{\textit{Panel A. GATES on hot CPI days}}\\
+& \makecell{Q1 (least\\exposed)} & Q2 & Q3 & Q4 & \makecell{Q5 (most\\exposed)} & Q5 $-$ Q1 & \makecell{Partitions\\Q5 $<$ Q1}\\\midrule
+Effect (\%) &&&&&&&\\
+SE &&&&&&&\\
+Effect, high-inflation regime &&&&&&&\\
+Effect, low-inflation regime &&&&&&&\\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Panel B. Long Q1, short Q5 hedge portfolio (held-out ranking)}}\\
+& \multicolumn{2}{c}{Mean return (\%)} & $t$-stat & \multicolumn{2}{c}{Hit rate} & \multicolumn{2}{c}{Days}\\\midrule
+Hot CPI days & \multicolumn{2}{c}{} && \multicolumn{2}{c}{} & \multicolumn{2}{c}{}\\
+Near-zero CPI days & \multicolumn{2}{c}{} && \multicolumn{2}{c}{} & \multicolumn{2}{c}{}\\
+Cool CPI days & \multicolumn{2}{c}{} && \multicolumn{2}{c}{} & \multicolumn{2}{c}{}\\
+Non-announcement days (placebo) & \multicolumn{2}{c}{} && \multicolumn{2}{c}{} & \multicolumn{2}{c}{}\\
+Hawkish FOMC days & \multicolumn{2}{c}{} && \multicolumn{2}{c}{} & \multicolumn{2}{c}{}\\
+\bottomrule\end{tabular}
+\what{Panel A turns the ranking into effect sizes by quintile; a monotone pattern means the ranking separates exposure. Panel B asks whether the ranking is economically usable: a hedge that pays on hot days and is flat on placebo days.}
+\end{table}
+
+%================ TABLE 8
+\begin{table}[p]\centering\small
+\caption{Characteristics of the most and least exposed stocks (CLAN)}
+\begin{tabular}{@{}lccc@{}}\toprule
+Characteristic & Least exposed (Q1) & Most exposed (Q5) & Std.\ difference\\\midrule
+\multicolumn{4}{@{}l}{\textit{Firm characteristics (top standardized differences; expected candidates)}}\\
+Size (LME) &&&\\
+Book to market (BEME) &&&\\
+Dividend yield (D2P) &&&\\
+Earnings to price (E2P) &&&\\
+Leverage (Lev) &&&\\
+Idiosyncratic volatility (IdioVol) &&&\\
+Market beta (Beta) &&&\\
+Operating profitability (OP) &&&\\
+Momentum (r12\_2) &&&\\
+Bid-ask spread (Spread) &&&\\
+\multicolumn{4}{@{}l}{\textit{Macro state at the announcement}}\\
+High-inflation regime (share) &&&\\
+Fed tightening cycle (share) &&&\\
+VIX (prior close) &&&\\
+NBER recession (share) &&&\\
+\bottomrule\end{tabular}
+\what{Who the forest flags as most hurt. Final rows are the characteristics with the largest standardized differences; the list above is the expected set (small, levered, long-duration growth stocks, high-inflation dates).}
+\end{table}
+
+%================ TABLE 8A
+\begin{table}[p]\centering\small
+\caption*{\textbf{Table 8A (new):} Effects by industry, Fama--French 12}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+Industry & Firms & Stock-days & \makecell{DR effect\\(\%)} & SE & \makecell{Mean predicted\\effect} & \makecell{Share\\in Q5} & \makecell{Share\\in Q1}\\\midrule
+Consumer nondurables &&&&&&&\\
+Consumer durables &&&&&&&\\
+Manufacturing &&&&&&&\\
+Energy (oil, gas, coal) &&&&&&&\\
+Chemicals and allied products &&&&&&&\\
+Business equipment (tech) &&&&&&&\\
+Telecommunications &&&&&&&\\
+Utilities &&&&&&&\\
+Wholesale and retail &&&&&&&\\
+Healthcare and drugs &&&&&&&\\
+Finance &&&&&&&\\
+Other &&&&&&&\\
+\bottomrule\end{tabular}
+\what{Which industries lose most on hot CPI news. Expected: technology and other long-duration sectors and utilities (rate sensitive) more exposed; energy and some financials less, or even gaining.}
+\end{table}
+
+%================ TABLE 8B
+\begin{table}[p]\centering\small
+\caption*{\textbf{Table 8B (new):} Most and least exposed companies}
+\begin{tabular}{@{}cllp{3cm}ccccc@{}}\toprule
+Rank & Ticker & Company & \makecell[l]{FF12\\industry} & \makecell{Size\\decile} & \makecell{BEME\\decile} & \makecell{Lev\\decile} & \makecell{Predicted\\effect} & \makecell{Hot days\\in sample}\\\midrule
+\multicolumn{9}{@{}l}{\textit{Panel A. Most exposed (largest predicted loss)}}\\
+1 &&&&&&&&\\ 2 &&&&&&&&\\ 3 &&&&&&&&\\ 4 &&&&&&&&\\ 5 &&&&&&&&\\ $\vdots$ &&&&&&&&\\ 10 &&&&&&&&\\
+\multicolumn{9}{@{}l}{\textit{Panel B. Least exposed (smallest loss or gain)}}\\
+1 &&&&&&&&\\ 2 &&&&&&&&\\ 3 &&&&&&&&\\ 4 &&&&&&&&\\ 5 &&&&&&&&\\ $\vdots$ &&&&&&&&\\ 10 &&&&&&&&\\
+\bottomrule\end{tabular}
+\what{Named examples for readers. Restrict to large, liquid firms (e.g.\ S\&P 500 members) averaged over the last held-out years so names are stable and not driven by microcaps.}
+\end{table}
+
+%================ TABLE 9
+\begin{table}[p]\centering\small
+\caption{Best linear projection of treatment-effect variation}
+\begin{tabular}{@{}lccc@{}}\toprule
+Characteristic (original units) & Estimate & SE & $p$\\\midrule
+\multicolumn{4}{@{}l}{\textit{Firm}}\\
+Log market equity &&&\\
+Book to market &&&\\
+Leverage &&&\\
+Dividend yield &&&\\
+Market beta &&&\\
+Idiosyncratic volatility &&&\\
+Price-to-cost margin (pricing power) &&&\\
+Implied equity duration$^\dagger$ &&&\\
+Floating-rate debt share$^\dagger$ &&&\\
+\multicolumn{4}{@{}l}{\textit{Industry (FF12 dummies, Other omitted)}$^\dagger$}\\
+Business equipment (tech) &&&\\
+Utilities &&&\\
+Energy &&&\\
+Finance &&&\\
+\multicolumn{4}{@{}l}{\textit{Macro state}}\\
+High-inflation regime &&&\\
+Fed tightening cycle &&&\\
+VIX (prior close) &&&\\
+NBER recession &&&\\
+$|$Standardized surprise$|$ &&&\\
+\bottomrule\end{tabular}
+\what{A linear summary of how the effect varies, in units a reader can interpret. $^\dagger$Not forest inputs; included for interpretation only, as the template does with teacher and household variables. Duration is the direct test of the long-duration channel.}
+\end{table}
+
+%================ TABLE 10
+\begin{table}[h]\centering\small
+\caption{Held-out AUTOC of ranking rules (year partitions)}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Ranking rule & Median & Interquartile range & Min, max & Positive\\\midrule
+Causal forest &&&&\\
+Linear model, 55 interactions &&&&\\
+Lasso, 55 interactions &&&&\\
+Highest market beta first &&&&\\
+Longest duration first (lowest BEME) &&&&\\
+Random ranking ($B$ draws) &&&&\\
+\multicolumn{5}{@{}l}{\textit{Paired differences}}\\
+Forest $-$ linear model &&&&\\
+Forest $-$ lasso &&&&\\
+Forest $-$ beta &&&&\\
+Forest $-$ duration/BM sort &&&&\\
+\bottomrule\end{tabular}
+\what{Whether the forest beats what a practitioner would do anyway: rank on beta, or sort on duration/BM. If the BM sort is as good, the story is simply duration.}
+\end{table}
+
+\clearpage
+%================ A1
+\begin{center}\scriptsize
+\begin{longtable}{@{}p{4.5cm}p{11.5cm}@{}}
+\caption*{\normalsize\textbf{Table A1:} Definitions of the moderators}\\\toprule
+Variable & Definition (firm characteristics follow CPZ; exact construction in their appendix)\\\midrule\endfirsthead
+\toprule Variable & Definition\\\midrule\endhead
+\multicolumn{2}{l}{\textit{Macro state (date level)}}\\
+Inflation (YoY CPI, \%) & Year-over-year CPI inflation from the last release before the announcement.\\
+High-inflation regime (binary) & 1 if YoY CPI inflation is above 3 percent (threshold to be fixed before estimation).\\
+Fed tightening cycle (binary) & 1 if the federal funds rate rose over the prior six months.\\
+Federal funds rate (\%) & Effective federal funds rate, prior month (FRED-MD FEDFUNDS).\\
+VIX (prior close) & CBOE VIX at the close of the day before the announcement.\\
+NBER recession (binary) & 1 in NBER recession months.\\
+Term spread & Welch--Goyal tms: long-term government yield minus T-bill rate.\\
+Default spread & Welch--Goyal dfy: BAA minus AAA corporate yield.\\
+Market dividend yield & Welch--Goyal dp: log dividend-price ratio of the S\&P 500.\\
+\multicolumn{2}{l}{\textit{Firm characteristics: past returns}}\\
+r2\_1 & Short-term momentum\\
+r12\_2 & Momentum (months 12 to 2)\\
+r12\_7 & Intermediate momentum (months 12 to 7)\\
+r36\_13 & Long-term reversal (months 36 to 13)\\
+ST\_REV & Short-term reversal\\
+LT\_Rev & Long-term reversal\\
+\multicolumn{2}{l}{\textit{Firm characteristics: investment}}\\
+Investment & Asset growth\\
+NOA & Net operating assets\\
+DPI2A & Change in PP\&E and inventory to assets\\
+NI & Net share issuance\\
+\multicolumn{2}{l}{\textit{Firm characteristics: profitability}}\\
+PROF & Gross profitability\\
+ATO & Asset turnover\\
+CTO & Capital turnover\\
+FC2Y & Fixed costs to sales\\
+OP & Operating profitability\\
+PM & Profit margin\\
+RNA & Return on net operating assets\\
+ROA & Return on assets\\
+ROE & Return on equity\\
+SGA2S & SG\&A to sales\\
+D2A & Depreciation and amortization to assets\\
+\multicolumn{2}{l}{\textit{Firm characteristics: intangibles}}\\
+AC & Accruals\\
+OA & Operating accruals\\
+OL & Operating leverage\\
+PCM & Price-to-cost margin\\
+\multicolumn{2}{l}{\textit{Firm characteristics: value}}\\
+A2ME & Assets to market equity\\
+BEME & Book to market\\
+C & Cash to assets\\
+CF & Free cash flow to book value\\
+CF2P & Cash flow to price\\
+D2P & Dividend yield\\
+E2P & Earnings to price\\
+Q & Tobin's Q\\
+S2P & Sales to price\\
+Lev & Leverage\\
+\multicolumn{2}{l}{\textit{Firm characteristics: trading frictions}}\\
+AT & Total assets\\
+Beta & CAPM beta\\
+IdioVol & Idiosyncratic volatility\\
+LME & Size (lagged market equity)\\
+LTurnover & Lagged turnover\\
+MktBeta & Market beta\\
+Rel2High & Price relative to 52-week high\\
+Resid\_Var & Residual variance\\
+Spread & Bid-ask spread\\
+SUV & Standardized unexplained volume\\
+Variance & Return variance\\
+\bottomrule
+\end{longtable}
+\end{center}
+\what{Reference list of every moderator. CPZ characteristics are rank-normalized cross-sectionally each month, as in the user's existing data.}
+
+%================ A2
+\begin{table}[h]\centering\small
+\caption*{\textbf{Table A2:} Average effect: market-level benchmarks and this paper}
+\begin{tabular}{@{}lcc@{}}\toprule
+& Estimate & SE\\\midrule
+CRSP value-weighted index, hot vs.\ near-zero days &&\\
+CRSP equal-weighted index, hot vs.\ near-zero days &&\\
+Published estimates of the stock-market response to CPI surprises (to be cited) &&\\
+This paper, stock-level, year FE &&\\
+This paper, stock-level, 46 characteristics + macro &&\\
+\bottomrule\end{tabular}
+\what{That the stock-level average lines up with index-level and published responses, the analog of matching the original study.}
+\end{table}
+
+%================ A3
+\begin{table}[h]\centering\small
+\caption*{\textbf{Table A3:} Calibration test of the causal forest}
+\begin{tabular}{@{}lcccc@{}}\toprule
+& Estimate & SE & $p$ (vs.\ 0) & $p$ (vs.\ 1)\\\midrule
+Mean forest prediction &&&&\\
+Differential forest prediction &&&&\\
+\bottomrule\end{tabular}
+\what{Whether the forest's predictions are well scaled (both coefficients near one), with date-clustered SEs.}
+\end{table}
+
+%================ A4
+\begin{table}[h]\centering\small
+\caption*{\textbf{Table A4:} Permutation test of the forest's held-out AUTOC}
+\begin{tabular}{@{}cccccc@{}}\toprule
+Observed AUTOC & Null mean & Null SD & Central 95\% null interval & Draws $\ge$ obs. & $p$-value\\\midrule
+&&&&&\\
+\bottomrule\end{tabular}
+\what{Whether the held-out AUTOC could arise by chance when hot/near-zero labels are reshuffled across dates within year.}
+\end{table}
+
+%================ A5
+\begin{table}[h]\centering\small
+\caption*{\textbf{Table A5:} Date-clustered and unclustered forests}
+\begin{tabular}{@{}lcc@{}}\toprule
+& Date-clustered forest & Unclustered forest\\\midrule
+Average effect (DR scores) &&\\
+& (\,) & (\,)\\
+SD of predicted effects &&\\
+Range of predicted effects &&\\
+Differential calibration coefficient &&\\
+& (\,) & (\,)\\
+\bottomrule\end{tabular}
+\what{That subsampling by announcement date, not by stock-day, matters for honest inference, since all stocks share the same news on a date.}
+\end{table}
+
+%================ A6
+\begin{table}[h]\centering\small
+\caption*{\textbf{Table A6:} Sensitivity of duration-related heterogeneity to the inflation regime}
+\begin{tabular}{@{}lcc@{}}\toprule
+& Without regime terms & With regime terms\\\midrule
+\multicolumn{3}{@{}l}{\textit{A. Linear models: change in the effect per SD of BEME (duration proxy)}}\\
+One characteristic at a time &&\\
+Fully interacted model (55 moderators) &&\\
+Joint test of the 55 interactions, $\chi^2(55)$ &&\\
+Joint test of treatment $\times$ regime terms &&\\
+\multicolumn{3}{@{}l}{\textit{B. Causal forest}}\\
+Best linear projection on BEME &&\\
+Best linear projection on implied equity duration &&\\
+BEME gap, Q5 minus Q1 &&\\
+\bottomrule\end{tabular}
+\what{Whether the duration channel is a stand-alone effect or mainly a high-inflation phenomenon, the analog of the template's age-versus-grade check.}
+\end{table}
+\end{document}

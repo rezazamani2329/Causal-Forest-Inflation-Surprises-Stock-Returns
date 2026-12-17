@@ -1,0 +1,52 @@
+# Licensed data (WRDS / Bloomberg) -- never commit
+data/*
+!data/README.md
+raw/
+*.csv
+*.csv.gz
+*.parquet
+*.feather
+*.xlsx
+*.xls
+*.xlsm
+*.dta
+*.sas7bdat
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.zip
+*.gz
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# OS
+.DS_Store
+
+# Aggregated results (no firm-level data) are tracked
+!results/**/*.csv
+

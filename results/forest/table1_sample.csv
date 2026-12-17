@@ -1,0 +1,7 @@
+stage,obs,stocks,dates,hot,zero,cool
+"All CPI releases with Bloomberg consensus, 2010-01 to 2026-07",,,197,51,74,72
+Releases inside the CRSP sample (2010-2025),,,190,50,72,68
+CRSP common stocks (NYSE/AMEX/NASDAQ) trading on day 0,725235.0,7914.0,190,50,72,68
+With all 46 CPZ characteristics (CPZ universe),329414.0,3661.0,190,50,72,68
+With macro state and a day-0 return (main sample),329414.0,3661.0,190,50,72,68
+With a day 0 to +1 return,329409.0,3661.0,190,50,72,68
