@@ -83,8 +83,17 @@ body.present .slidebar{display:flex;position:fixed;bottom:0;left:0;right:0;gap:1
   nav.toc,.toolbar,.slidebar{display:none!important}
   article.qa .body{display:block!important}
   article.qa>h3::after{content:""}
-  article.qa{break-inside:avoid}
+  article.qa{break-inside:auto}
+  article.qa>h3{break-after:avoid}
+  figure,table,.tiles,.note,.formula{break-inside:avoid}
+  body{font-size:13px}
+  h1{font-size:26px}
+  section.group{margin-top:20px}
+  section.group>h2{break-after:avoid}
+  img.fig{max-height:9cm;width:auto;max-width:100%}
+  header.top .wrap{padding-top:10px;padding-bottom:10px}
 }
+@page{margin:14mm}
 </style>
 </head>
 <body>
