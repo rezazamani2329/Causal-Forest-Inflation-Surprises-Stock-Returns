@@ -2,7 +2,7 @@
 
 **Reza Zamani**, University of California, Berkeley
 
-Working paper, December 2026 · [Paper (PDF)](paper/working_paper.pdf) · [LaTeX source](paper/working_paper.tex) · [Notebooks](notebooks)
+Working paper, December 2026 · [Paper (PDF)](paper/working_paper.pdf) · [LaTeX source](paper/working_paper.tex) · [Notebooks](notebooks) · [Questions and answers (HTML)](https://htmlpreview.github.io/?https://github.com/rezazamani2329/Causal-Forest-Inflation-Surprises-Stock-Returns/blob/main/docs/inflation_news_QA.html)
 
 When inflation comes in above expectations, which stocks lose, and when? This repository contains the paper, the code and the aggregated results. A causal forest searches 46 firm characteristics and nine macroeconomic variables for differences in how U.S. stocks respond to CPI surprises, and its rankings are tested in years it has not seen.
 
@@ -11,6 +11,8 @@ When inflation comes in above expectations, which stocks lose, and when? This re
 1. **Inflation news matters mainly when inflation is already high.** When inflation exceeds 3%, a one-standard-deviation core surprise lowers the market by 55 basis points on the release day. Otherwise the response is close to zero.
 2. **Beta and industry explain most of what can be confirmed.** High-beta stocks lose most, as do construction and real estate firms. The industry ranking in high inflation also holds in years that were not used to form it.
 3. **The causal forest adds little to beta for core surprises.** For headline surprises it identifies exposed stocks beyond beta, but this evidence is only suggestive.
+
+For a guided tour of the design, the causal forest and the results, see the **[questions-and-answers page](https://htmlpreview.github.io/?https://github.com/rezazamani2329/Causal-Forest-Inflation-Surprises-Stock-Returns/blob/main/docs/inflation_news_QA.html)** ([source](docs/inflation_news_QA.html)). It has a presentation mode that shows one question per screen.
 
 ![Market response to CPI surprises by inflation regime](docs/figures/fig1_regime.png)
 
